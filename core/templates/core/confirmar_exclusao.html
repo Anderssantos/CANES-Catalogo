@@ -1,0 +1,25 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}{{ titulo }} | CANES{% endblock %}
+
+{% block conteudo %}
+<section class="container">
+    <h1>{{ titulo }}</h1>
+
+    <p>Deseja realmente excluir o produto {{ produto.nome }}?</p>
+
+    {% if erro %}
+        <p>{{ erro }}</p>
+    {% endif %}
+
+    <form method="post">
+        {% csrf_token %}
+        <button type="submit">Confirmar exclusão</button>
+    </form>
+
+    <p>
+        <a href="{% url 'catalogo' %}">Cancelar</a>
+    </p>
+</section>
+{% endblock %}

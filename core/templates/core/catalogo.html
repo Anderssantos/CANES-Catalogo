@@ -504,6 +504,7 @@
                     <div>
                         <h2 id="catalogo-titulo">Catálogo de produtos</h2>
                         <p>Consulte os produtos cadastrados e sua disponibilidade.</p>
+                        <a href="{% url 'cadastrar_produto' %}">Cadastrar produto</a>
                     </div>
 
                     {% if produtos %}
@@ -573,6 +574,13 @@
                                     em estoque
                                 </span>
                             </div>
+
+                            {% if item.id %}
+                                <div class="acoes-produto">
+                                    <a href="{% url 'editar_produto' item.id %}">Editar</a>
+                                    <a href="{% url 'excluir_produto' item.id %}">Excluir</a>
+                                </div>
+                            {% endif %}
 
                         </article>
 

@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 
@@ -264,6 +263,10 @@
         <section class="bloco">
             <h2>Lista de pedidos</h2>
 
+            <p>
+                <a href="{% url 'cadastrar_pedido' %}">Cadastrar pedido</a>
+            </p>
+
             <div class="lista-pedidos">
                 {% for pedido in pedidos %}
                     <article class="pedido-card">
@@ -303,6 +306,14 @@
                                 <strong>R$ {{ pedido.valor_total|floatformat:2 }}</strong>
                             </div>
                         </div>
+
+                        {% if pedido.id %}
+                            <div class="acoes-pedido">
+                                <a href="{% url 'editar_pedido' pedido.id %}">Editar</a>
+                                <a href="{% url 'excluir_pedido' pedido.id %}">Excluir</a>
+                            </div>
+                        {% endif %}
+
                     </article>
                 {% empty %}
                     <div class="pedido-vazio">

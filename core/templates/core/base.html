@@ -1,18 +1,20 @@
-{% load static %} <!-- carrega a biblioteca de tags de arquivos estaticos --->
+
+{% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}CANES{% endblock %}</title> 
-    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <title>{% block title %}CANES{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
 </head>
 <body>
     {% include 'core/partials/_navbar.html' %}
-    
+
     <main>
         {% block conteudo %}{% endblock %}
     </main>
-    {% include 'core/partials/_rodape.html' %}
+
+    {% include 'core/partials/rodape.html' %}
 </body>
 </html>

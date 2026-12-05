@@ -1,0 +1,22 @@
+
+{% extends 'core/base.html' %}
+
+{% block title %}{{ titulo }} | CANES{% endblock %}
+
+{% block conteudo %}
+<section class="container">
+    <h1>{{ titulo }}</h1>
+    <p>{{ descricao }}</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit">{{ texto_botao }}</button>
+    </form>
+
+    <p>
+        <a href="{% url 'pedidos' %}">Voltar aos pedidos</a>
+    </p>
+</section>
+{% endblock %}
