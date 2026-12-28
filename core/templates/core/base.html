@@ -1,20 +1,41 @@
-
 {% load static %}
+
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>{% block title %}CANES{% endblock %}</title>
-    <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+
+    <link rel="icon"
+          type="image/x-icon"
+          href="{% static 'core/img/favicon.ico' %}?v=3">
+
+    {% block estilos %}
+
+        <link rel="stylesheet"
+              href="{% static 'core/css/style.css' %}?v=3">
+
+    {% endblock %}
+
 </head>
+
 <body>
-    {% include 'core/partials/_navbar.html' %}
+
+    {% include 'core/partials/_navbar.html' with pagina=request.resolver_match.url_name %}
 
     <main>
+
         {% block conteudo %}{% endblock %}
+
     </main>
 
-    {% include 'core/partials/rodape.html' %}
+    {% include 'core/partials/_rodape.html' with pagina=request.resolver_match.url_name %}
+
 </body>
+
 </html>

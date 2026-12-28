@@ -1,0 +1,81 @@
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Entrar | CANES{% endblock %}
+
+{% block conteudo %}
+
+<div class="area-autenticacao">
+
+    <div class="introducao introducao-autenticacao">
+        <p class="sobretitulo">Conta CANES</p>
+        <h1>Entrar</h1>
+        <p>Informe o e-mail e a senha de sua conta.</p>
+    </div>
+
+    <section aria-labelledby="titulo-login">
+
+        {% if messages %}
+
+            {% for mensagem in messages %}
+                <p class="mensagem-autenticacao" role="status">
+                    {{ mensagem }}
+                </p>
+            {% endfor %}
+
+        {% endif %}
+
+        <form method="post"
+              class="formulario-produto formulario-autenticacao"
+              novalidate>
+
+            {% csrf_token %}
+
+            <div class="cabecalho-lista cabecalho-autenticacao">
+                <h2 id="titulo-login">Acessar sua conta</h2>
+                <p>E-mail e senha são obrigatórios.</p>
+            </div>
+
+            {% include 'core/partials/_campos_autenticacao.html' %}
+
+            {% if next %}
+                <input type="hidden" name="next" value="{{ next }}">
+            {% endif %}
+
+            <div class="opcao-sessao">
+
+                <label class="permanecer-logado"
+                       for="permanecer-logado">
+
+                    <input type="checkbox"
+                           id="permanecer-logado"
+                           name="permanecer_logado"
+                           aria-describedby="ajuda-permanecer-logado">
+
+                    <span>Permanecer logado</span>
+
+                </label>
+
+                <small id="ajuda-permanecer-logado"></small>
+
+            </div>
+
+            <div class="acoes-formulario">
+
+                <button type="submit">Entrar</button>
+
+                <a href="{% url 'signup' %}">
+                    Criar conta
+                </a>
+
+            </div>
+
+        </form>
+
+    </section>
+
+</div>
+
+<script src="{% static 'core/js/login.js' %}"></script>
+
+{% endblock %}

@@ -1,640 +1,944 @@
+{% extends 'core/base.html' %}
 
+{% block title %}{{ titulo|default:"Catálogo de produtos" }} | CANES{% endblock %}
 
-<!DOCTYPE html>
-<html lang="pt-BR">
+{% block estilos %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#102a43">
-    <title>{{ titulo|default:"Catálogo de produtos" }} | Canes</title>
+{{ block.super }}
 
-    <style>
-        :root {
-            --navy: #102a43;
-            --blue: #1976d2;
-            --blue-soft: #eaf3ff;
-            --ink: #172b4d;
-            --muted: #6b7c93;
-            --line: #e5eaf0;
-            --surface: #ffffff;
-            --background: #f5f8fc;
-            --success: #16845b;
-            --shadow: 0 12px 30px rgba(16, 42, 67, 0.06);
-        }
+<style>
+    .pagina-catalogo {
+        --navy: #102a43;
+        --blue: #1976d2;
+        --blue-soft: #eaf3ff;
+        --ink: #172b4d;
+        --muted: #6b7c93;
+        --line: #e5eaf0;
+        --surface: #ffffff;
+        --background: #f5f8fc;
+        --success: #16845b;
+        --shadow: 0 12px 30px rgba(16, 42, 67, 0.06);
 
-        * {
-            box-sizing: border-box;
-        }
+        width: 100%;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 48px 0 70px;
+        color: var(--ink);
+        font-family: Inter, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
 
-        body {
-            margin: 0;
-            color: var(--ink);
-            background: var(--background);
-            font-family: Inter, Arial, sans-serif;
-            -webkit-font-smoothing: antialiased;
-        }
+    .pagina-catalogo,
+    .pagina-catalogo * {
+        box-sizing: border-box;
+    }
 
-        .container {
-            width: min(1120px, calc(100% - 40px));
-            margin: auto;
-        }
+    .pagina-catalogo .hero {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 30px;
+        margin-bottom: 32px;
+    }
 
-        .topbar {
-            background: var(--navy);
-            color: #dcecff;
-            font-size: 12px;
-            letter-spacing: 0.03em;
-        }
+    .pagina-catalogo .eyebrow {
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+    }
 
-        .topbar-inner {
-            display: flex;
-            justify-content: space-between;
-            padding: 10px 0;
-        }
+    .pagina-catalogo h1 {
+        margin: 10px 0;
+        color: var(--navy);
+        font-size: clamp(30px, 4vw, 44px);
+    }
 
-        .header {
-            background: var(--surface);
-            border-bottom: 1px solid var(--line);
-        }
+    .pagina-catalogo .intro {
+        max-width: 620px;
+        margin: 0;
+        color: var(--muted);
+        font-size: 14px;
+        line-height: 1.7;
+    }
 
-        .nav {
-            min-height: 76px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 24px;
-        }
+    .pagina-catalogo .hero-badge {
+        min-width: 170px;
+        padding: 20px;
+        border: 1px solid #d5e5f7;
+        border-radius: 14px;
+        background: var(--blue-soft);
+        text-align: center;
+    }
 
-        .brand {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            color: var(--navy);
-            text-decoration: none;
-            font-weight: 800;
-            font-size: 22px;
-        }
+    .pagina-catalogo .hero-badge strong {
+        display: block;
+        color: var(--navy);
+        font-size: 30px;
+    }
 
-        .brand-mark {
-            display: grid;
-            place-items: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 12px;
-            color: white;
-            background: linear-gradient(135deg, var(--blue), #41a6f6);
-        }
+    .pagina-catalogo .hero-badge span {
+        color: var(--blue);
+        font-size: 12px;
+        font-weight: 700;
+    }
 
-        .nav-label {
-            color: var(--muted);
-            font-size: 14px;
-        }
+    .pagina-catalogo .summary {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 32px;
+    }
 
-        main {
-            padding: 48px 0 70px;
-        }
+    .pagina-catalogo .summary-card {
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+    }
 
-        .hero {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 30px;
-            margin-bottom: 32px;
-        }
+    .pagina-catalogo .summary-card strong {
+        display: block;
+        margin-bottom: 8px;
+        color: var(--navy);
+        font-size: 26px;
+        overflow-wrap: anywhere;
+    }
 
-        .eyebrow {
-            color: var(--blue);
-            font-size: 12px;
-            font-weight: 700;
-            letter-spacing: 0.08em;
-        }
+    .pagina-catalogo .summary-card span {
+        color: var(--muted);
+        font-size: 13px;
+    }
 
-        h1 {
-            margin: 10px 0;
-            color: var(--navy);
-            font-size: clamp(30px, 4vw, 44px);
-        }
+    .pagina-catalogo .catalog {
+        overflow: hidden;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        background: var(--surface);
+        box-shadow: var(--shadow);
+    }
 
-        .intro {
-            max-width: 620px;
-            margin: 0;
-            color: var(--muted);
-            font-size: 14px;
-            line-height: 1.7;
-        }
+    .pagina-catalogo .catalog-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        padding: 28px;
+        border-bottom: 1px solid var(--line);
+    }
 
-        .hero-badge {
-            min-width: 170px;
-            padding: 20px;
-            border: 1px solid #d5e5f7;
-            border-radius: 14px;
-            background: var(--blue-soft);
-            text-align: center;
-        }
+    .pagina-catalogo .catalog-head h2 {
+        margin: 0;
+        color: var(--navy);
+        font-size: 22px;
+    }
 
-        .hero-badge strong {
-            display: block;
-            color: var(--navy);
-            font-size: 30px;
-        }
+    .pagina-catalogo .catalog-head p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+    }
 
-        .hero-badge span {
-            color: var(--blue);
-            font-size: 12px;
-            font-weight: 700;
-        }
+    .pagina-catalogo .cadastrar-produto {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 16px;
+        padding: 12px 20px;
+        border-radius: 10px;
+        background: var(--navy);
+        color: #ffffff;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: background 0.2s ease;
+    }
 
-        .summary {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 16px;
-            margin-bottom: 32px;
-        }
+    .pagina-catalogo .cadastrar-produto:hover {
+        background: var(--blue);
+    }
 
-        .summary-card {
-            padding: 22px;
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            background: var(--surface);
-            box-shadow: var(--shadow);
-        }
+    .pagina-catalogo .tag {
+        padding: 8px 14px;
+        border-radius: 20px;
+        color: var(--success);
+        background: #e8f7f0;
+        font-size: 12px;
+        font-weight: 700;
+        white-space: nowrap;
+    }
 
-        .summary-card strong {
-            display: block;
-            margin-bottom: 8px;
-            color: var(--navy);
-            font-size: 26px;
-        }
+    .pagina-catalogo .tag.empty-tag {
+        color: var(--muted);
+        background: #f1f4f7;
+    }
 
-        .summary-card span {
-            color: var(--muted);
-            font-size: 13px;
-        }
+    .pagina-catalogo .filtro-catalogo {
+        display: flex;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 14px;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 20px 28px;
+        border: none;
+        border-bottom: 1px solid var(--line);
+        border-radius: 0;
+        background: var(--surface);
+        box-shadow: none;
+    }
 
-        .catalog {
-            overflow: hidden;
-            border: 1px solid var(--line);
-            border-radius: 18px;
-            background: var(--surface);
-            box-shadow: var(--shadow);
-        }
+    .pagina-catalogo .campo-filtro {
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        min-width: 180px;
+        gap: 8px;
+    }
 
-        .catalog-head {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 28px;
-            border-bottom: 1px solid var(--line);
-        }
+    .pagina-catalogo .campo-filtro label {
+        margin: 0;
+        color: var(--ink);
+        font-size: 13px;
+        font-weight: 600;
+    }
 
-        .catalog-head h2 {
-            margin: 0;
-            color: var(--navy);
-            font-size: 22px;
-        }
+    .pagina-catalogo .select-categoria {
+        width: 100%;
+        min-height: 44px;
+        margin: 0;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--surface);
+        color: var(--ink);
+        font-family: inherit;
+        font-size: 14px;
+        cursor: pointer;
+    }
 
-        .catalog-head p {
-            margin: 8px 0 0;
-            color: var(--muted);
-            font-size: 13px;
-        }
+    .pagina-catalogo .select-categoria:focus {
+        outline: 2px solid var(--blue);
+        outline-offset: 2px;
+    }
 
-        .tag {
-            padding: 8px 14px;
-            border-radius: 20px;
-            color: var(--success);
-            background: #e8f7f0;
-            font-size: 12px;
-            font-weight: 700;
-            white-space: nowrap;
-        }
+    .pagina-catalogo .filtro-catalogo button {
+        width: auto;
+        min-height: 44px;
+        margin: 0;
+        padding: 12px 22px;
+        border: none;
+        border-radius: 10px;
+        background: var(--blue);
+        color: #ffffff;
+        font-family: inherit;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s ease;
+    }
 
-        .tag.empty-tag {
-            color: var(--muted);
-            background: #f1f4f7;
-        }
+    .pagina-catalogo .filtro-catalogo button:hover {
+        background: var(--navy);
+    }
 
-        .catalog-tabs {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 10px;
-            padding: 22px 28px;
-            border-bottom: 1px solid var(--line);
-        }
+    .pagina-catalogo .limpar-filtro {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 12px 18px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        color: var(--blue);
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 600;
+        transition: background 0.2s ease;
+    }
 
-        .tab-button {
-            padding: 12px 18px;
-            border: 1px solid var(--line);
-            border-radius: 10px;
-            background: #f5f8fc;
-            color: var(--muted);
-            font-family: inherit;
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: 0.2s ease;
-        }
+    .pagina-catalogo .limpar-filtro:hover {
+        background: var(--blue-soft);
+    }
 
-        .tab-button:hover {
-            color: var(--blue);
-            border-color: var(--blue);
-        }
+    .pagina-catalogo .catalog-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 22px 28px;
+        border-bottom: 1px solid var(--line);
+    }
 
-        .tab-button.active {
-            color: white;
-            background: var(--navy);
-            border-color: var(--navy);
-        }
+    .pagina-catalogo .tab-button {
+        width: auto;
+        margin: 0;
+        padding: 12px 18px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #f5f8fc;
+        color: var(--muted);
+        font-family: inherit;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: 0.2s ease;
+    }
 
-        .product-list {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 16px;
-            padding: 24px 28px;
-        }
+    .pagina-catalogo .tab-button:hover {
+        color: var(--blue);
+        border-color: var(--blue);
+    }
 
-        .product {
-            display: flex;
+    .pagina-catalogo .tab-button.active {
+        color: #ffffff;
+        background: var(--navy);
+        border-color: var(--navy);
+    }
+
+    .pagina-catalogo .product-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 24px 28px;
+    }
+
+    .pagina-catalogo .product {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+        min-width: 0;
+        padding: 22px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: #ffffff;
+        transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .pagina-catalogo .product:hover {
+        border-color: #b7d4f1;
+        box-shadow: 0 8px 20px rgba(16, 42, 67, 0.06);
+    }
+
+    .pagina-catalogo .product-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 18px;
+    }
+
+    .pagina-catalogo .product-icon {
+        display: grid;
+        place-items: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        color: var(--blue);
+        background: var(--blue-soft);
+        font-size: 18px;
+    }
+
+    .pagina-catalogo .status {
+        display: inline-block;
+        padding: 7px 12px;
+        border-radius: 8px;
+        background: #e8f7f0;
+        color: var(--success);
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .pagina-catalogo .status.out {
+        color: #a64b45;
+        background: #fff0ef;
+    }
+
+    .pagina-catalogo .product h3 {
+        margin: 0 0 8px;
+        color: var(--navy);
+        font-size: 18px;
+        overflow-wrap: anywhere;
+    }
+
+    .pagina-catalogo .product-label {
+        color: var(--muted);
+        font-size: 12px;
+        overflow-wrap: anywhere;
+    }
+
+    .pagina-catalogo .product-description {
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.6;
+    }
+
+    .pagina-catalogo .product-code {
+        display: block;
+        margin-top: 10px;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .pagina-catalogo .product-bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        flex-wrap: wrap;
+        gap: 15px;
+        padding-top: 18px;
+        border-top: 1px solid var(--line);
+    }
+
+    .pagina-catalogo .price-label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--muted);
+        font-size: 12px;
+    }
+
+    .pagina-catalogo .price {
+        color: var(--navy);
+        font-size: 23px;
+        font-weight: 800;
+        overflow-wrap: anywhere;
+    }
+
+    .pagina-catalogo .stock {
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.6;
+        text-align: right;
+    }
+
+    .pagina-catalogo .acoes-produto {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin: 0;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+    }
+
+    .pagina-catalogo .acoes-produto a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 10px 16px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        background: var(--blue-soft);
+        color: var(--blue);
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        transition: 0.2s ease;
+    }
+
+    .pagina-catalogo .acoes-produto a:hover {
+        background: var(--blue);
+        border-color: var(--blue);
+        color: #ffffff;
+    }
+
+    .pagina-catalogo .acoes-produto .acao-excluir {
+        background: #fff0ef;
+        border-color: #f5d6d3;
+        color: #a64b45;
+    }
+
+    .pagina-catalogo .acoes-produto .acao-excluir:hover {
+        background: #a64b45;
+        border-color: #a64b45;
+        color: #ffffff;
+    }
+
+    .pagina-catalogo .empty {
+        grid-column: 1 / -1;
+        padding: 45px 20px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--muted);
+        text-align: center;
+        font-size: 14px;
+    }
+
+    .pagina-catalogo .empty h3 {
+        margin: 0 0 10px;
+        color: var(--navy);
+        font-size: 18px;
+    }
+
+    .pagina-catalogo .empty p {
+        margin: 0;
+        color: var(--muted);
+    }
+
+    .pagina-catalogo .product[hidden],
+    .pagina-catalogo .empty[hidden] {
+        display: none;
+    }
+
+    .pagina-catalogo #lista-titulo {
+        scroll-margin-top: 100px;
+    }
+
+    @media (max-width: 768px) {
+        .pagina-catalogo .hero {
             flex-direction: column;
-            justify-content: space-between;
-            gap: 20px;
-            padding: 22px;
-            border: 1px solid var(--line);
-            border-radius: 14px;
-            background: #ffffff;
-            transition: border-color 0.2s ease, box-shadow 0.2s ease;
+            align-items: flex-start;
         }
 
-        .product:hover {
-            border-color: #b7d4f1;
-            box-shadow: 0 8px 20px rgba(16, 42, 67, 0.06);
+        .pagina-catalogo .hero-badge {
+            width: 100%;
         }
 
-        .product-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 12px;
-            margin-bottom: 18px;
+        .pagina-catalogo .summary {
+            grid-template-columns: 1fr;
         }
 
-        .product-icon {
-            display: grid;
-            place-items: center;
-            width: 40px;
-            height: 40px;
-            border-radius: 10px;
-            color: var(--blue);
-            background: var(--blue-soft);
-            font-size: 18px;
+        .pagina-catalogo .product-list {
+            grid-template-columns: 1fr;
         }
 
-        .status {
-            display: inline-block;
-            padding: 7px 12px;
-            border-radius: 8px;
-            background: #e8f7f0;
-            color: var(--success);
-            font-size: 11px;
-            font-weight: 700;
+        .pagina-catalogo .catalog-head {
+            align-items: flex-start;
+            flex-direction: column;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .pagina-catalogo .filtro-catalogo {
+            flex-direction: column;
+            align-items: stretch;
+            padding: 18px;
         }
 
-        .status.out {
-            color: #a64b45;
-            background: #fff0ef;
+        .pagina-catalogo .campo-filtro {
+            width: 100%;
+            min-width: 0;
         }
 
-        .product h3 {
-            margin: 0 0 8px;
-            color: var(--navy);
-            font-size: 18px;
+        .pagina-catalogo .filtro-catalogo button,
+        .pagina-catalogo .limpar-filtro {
+            width: 100%;
+        }
+    }
+
+    @media (max-width: 480px) {
+        .pagina-catalogo {
+            padding: 30px 0 45px;
         }
 
-        .product-label {
-            color: var(--muted);
-            font-size: 12px;
+        .pagina-catalogo .catalog-head,
+        .pagina-catalogo .catalog-tabs,
+        .pagina-catalogo .product-list {
+            padding: 18px;
         }
 
-        .product-description {
-            color: var(--muted);
-            font-size: 13px;
-            line-height: 1.6;
+        .pagina-catalogo .catalog-tabs {
+            flex-direction: column;
         }
 
-        .product-code {
-            display: block;
-            margin-top: 10px;
-            color: var(--muted);
-            font-size: 12px;
+        .pagina-catalogo .tab-button {
+            width: 100%;
         }
 
-        .product-bottom {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            gap: 15px;
-            padding-top: 18px;
-            border-top: 1px solid var(--line);
+        .pagina-catalogo .product {
+            padding: 18px;
         }
 
-        .price-label {
-            display: block;
-            margin-bottom: 6px;
-            color: var(--muted);
-            font-size: 12px;
+        .pagina-catalogo .price {
+            font-size: 20px;
         }
 
-        .price {
-            color: var(--navy);
+        .pagina-catalogo .summary-card strong {
             font-size: 23px;
-            font-weight: 800;
         }
 
-        .stock {
-            color: var(--muted);
-            font-size: 12px;
-            line-height: 1.6;
-            text-align: right;
+        .pagina-catalogo .acoes-produto a {
+            flex: 1;
         }
 
-        .empty {
-            grid-column: 1 / -1;
-            padding: 45px 20px;
-            border: 1px solid var(--line);
-            border-radius: 12px;
-            color: var(--muted);
-            text-align: center;
-            font-size: 14px;
+        .pagina-catalogo .cadastrar-produto {
+            width: 100%;
         }
+    }
+</style>
 
-        .product[hidden] {
-            display: none;
-        }
+{% endblock %}
 
-        footer {
-            padding: 25px 0;
-            border-top: 1px solid var(--line);
-            color: var(--muted);
-            font-size: 12px;
-            text-align: center;
-        }
+{% block conteudo %}
 
-        @media (max-width: 768px) {
-            .hero {
-                flex-direction: column;
-                align-items: flex-start;
-            }
+<div class="pagina-catalogo">
 
-            .hero-badge {
-                width: 100%;
-            }
+    <section class="hero">
 
-            .summary {
-                grid-template-columns: 1fr;
-            }
+        <div>
 
-            .product-list {
-                grid-template-columns: 1fr;
-            }
+            <span class="eyebrow">Portfólio Canes</span>
 
-            .catalog-head {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-        }
+            <h1>{{ titulo|default:"Catálogo de produtos" }}</h1>
 
-        @media (max-width: 480px) {
-            .container {
-                width: calc(100% - 28px);
-            }
+            <p class="intro">
+                {{ descricao|default:"Encontre as melhores soluções para o seu negócio em um só lugar. Consulte preços e disponibilidade dos nossos produtos." }}
+            </p>
 
-            main {
-                padding: 30px 0 45px;
-            }
-
-            .topbar-inner span:last-child,
-            .nav-label {
-                display: none;
-            }
-
-            .catalog-head,
-            .catalog-tabs,
-            .product-list {
-                padding: 18px;
-            }
-
-            .catalog-tabs {
-                flex-direction: column;
-            }
-
-            .tab-button {
-                width: 100%;
-            }
-
-            .product {
-                padding: 18px;
-            }
-
-            .price {
-                font-size: 20px;
-            }
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="topbar">
-        <div class="topbar-inner container">
-            <span>CANES • Soluções que geram resultados</span>
-            <span>Catálogo de produtos</span>
         </div>
-    </div>
 
-    <header class="header">
-        <nav class="nav container" aria-label="Navegação principal">
-            <a class="brand" href="#catalogo">
-                <span class="brand-mark">C</span>
-                canes
-            </a>
-            <span class="nav-label">Qualidade, confiança e excelência</span>
-        </nav>
-    </header>
+        <div class="hero-badge">
 
-    <main>
-        <div class="container">
+            <strong>{{ quantidade_produtos|default:"0" }}</strong>
 
-            <section class="hero">
-                <div>
-                    <span class="eyebrow">Portfólio Canes</span>
-                    <h1>{{ titulo|default:"Catálogo de produtos" }}</h1>
-                    <p class="intro">
-                        {{ descricao|default:"Encontre as melhores soluções para o seu negócio em um só lugar. Consulte preços e disponibilidade dos nossos produtos." }}
-                    </p>
-                </div>
+            <span>{{ subtitulo|default:"Seleção Canes" }}</span>
 
-                <div class="hero-badge">
-                    <strong>{{ quantidade_produtos }}</strong>
-                    <span>{{ subtitulo|default:"Seleção Canes" }}</span>
-                </div>
-            </section>
+        </div>
 
-            <section class="summary" aria-label="Resumo do catálogo">
-                <div class="summary-card">
-                    <strong>{{ quantidade_produtos }}</strong>
-                    <span>Produtos cadastrados</span>
-                </div>
+    </section>
 
-                <div class="summary-card">
-                    <strong>{{ quantidade_disponiveis }}</strong>
-                    <span>Produtos disponíveis</span>
-                </div>
+    <section class="summary" aria-label="Resumo do catálogo">
 
-                <div class="summary-card">
-                    <strong>R$ {{ valor_total_estoque|floatformat:2 }}</strong>
-                    <span>Valor total em estoque</span>
-                </div>
-            </section>
+        <div class="summary-card">
 
-            <section class="catalog" id="catalogo" aria-labelledby="catalogo-titulo">
+            <strong>{{ quantidade_produtos|default:"0" }}</strong>
 
-                <div class="catalog-head">
-                    <div>
-                        <h2 id="catalogo-titulo">Catálogo de produtos</h2>
-                        <p>Consulte os produtos cadastrados e sua disponibilidade.</p>
-                        <a href="{% url 'cadastrar_produto' %}">Cadastrar produto</a>
-                    </div>
+            <span>Produtos cadastrados</span>
 
-                    {% if produtos %}
-                        <span class="tag">Catálogo ativo</span>
-                    {% else %}
-                        <span class="tag empty-tag">Sem produtos</span>
-                    {% endif %}
-                </div>
+        </div>
 
-                <div class="catalog-tabs" role="group" aria-label="Filtrar produtos">
-                    <button type="button" class="tab-button active" data-filter="todos" aria-pressed="true">
-                        Todos os produtos
-                    </button>
+        <div class="summary-card">
 
-                    <button type="button" class="tab-button" data-filter="disponiveis" aria-pressed="false">
-                        Disponíveis
-                    </button>
+            <strong>{{ quantidade_disponiveis|default:"0" }}</strong>
 
-                    <button type="button" class="tab-button" data-filter="indisponiveis" aria-pressed="false">
-                        Indisponíveis
-                    </button>
-                </div>
+            <span>Produtos disponíveis</span>
 
-                <div class="product-list">
+        </div>
 
-                    {% for item in produtos %}
+        <div class="summary-card">
 
-                        <article class="product" data-status="{% if item.estoque > 0 %}disponiveis{% else %}indisponiveis{% endif %}">
+            <strong>
+                {% if valor_total_estoque is not None %}
+                    R$ {{ valor_total_estoque|floatformat:"2g" }}
+                {% else %}
+                    R$ 0,00
+                {% endif %}
+            </strong>
 
-                            <div>
-                                <div class="product-top">
-                                    <span class="product-icon">✦</span>
+            <span>Valor total em estoque</span>
 
-                                    {% if item.estoque > 0 %}
-                                        <span class="status">Disponível</span>
-                                    {% else %}
-                                        <span class="status out">Indisponível</span>
-                                    {% endif %}
-                                </div>
+        </div>
 
-                                <h3>{{ item.nome }}</h3>
+    </section>
 
-                                {% if item.categoria %}
-                                    <span class="product-label">{{ item.categoria }}</span>
-                                {% else %}
-                                    <span class="product-label">Produto Canes</span>
-                                {% endif %}
+    <section class="catalog"
+             id="catalogo"
+             aria-labelledby="lista-titulo">
 
-                                {% if item.descricao %}
-                                    <p class="product-description">{{ item.descricao }}</p>
-                                {% endif %}
+        <div class="catalog-head">
 
-                                {% if item.codigo %}
-                                    <span class="product-code">Código: {{ item.codigo }}</span>
-                                {% endif %}
-                            </div>
+            <div>
 
-                            <div class="product-bottom">
-                                <div>
-                                    <span class="price-label">Preço unitário</span>
-                                    <span class="price">R$ {{ item.preco|floatformat:2 }}</span>
-                                </div>
+                <h2 id="lista-titulo">Catálogo de produtos</h2>
 
-                                <span class="stock">
-                                    {{ item.estoque }} unidade{{ item.estoque|pluralize }}
-                                    <br>
-                                    em estoque
-                                </span>
-                            </div>
+                <p>
+                    Consulte os produtos cadastrados e sua disponibilidade.
+                </p>
 
-                            {% if item.id %}
-                                <div class="acoes-produto">
-                                    <a href="{% url 'editar_produto' item.id %}">Editar</a>
-                                    <a href="{% url 'excluir_produto' item.id %}">Excluir</a>
-                                </div>
-                            {% endif %}
+                <a href="{% url 'cadastrar_produto' %}"
+                   class="cadastrar-produto">
+                    Cadastrar produto
+                </a>
 
-                        </article>
+            </div>
 
-                    {% empty %}
-                        <div class="empty">Nenhum produto disponível para consulta no momento.</div>
+            {% if produtos %}
+
+                <span class="tag">Catálogo ativo</span>
+
+            {% else %}
+
+                <span class="tag empty-tag">Sem produtos</span>
+
+            {% endif %}
+
+        </div>
+
+        <form method="get"
+              action="{% url 'catalogo' %}"
+              class="filtro-catalogo">
+
+            <div class="campo-filtro">
+
+                <label for="filtro-categoria">
+                    Filtrar por categoria
+                </label>
+
+                <select name="categoria"
+                        id="filtro-categoria"
+                        class="select-categoria">
+
+                    <option value="">Todas as categorias</option>
+
+                    {% for categoria in categorias %}
+
+                        <option value="{{ categoria.id }}"
+                                {% if categoria.id == categoria_selecionada %}selected{% endif %}>
+
+                            {{ categoria.nome }}
+
+                        </option>
+
                     {% endfor %}
 
+                </select>
+
+            </div>
+
+            <button type="submit">
+                Aplicar filtro
+            </button>
+
+            {% if categoria_selecionada is not None %}
+
+                <a href="{% url 'catalogo' %}"
+                   class="limpar-filtro">
+                    Limpar filtro
+                </a>
+
+            {% endif %}
+
+        </form>
+
+        <div class="catalog-tabs"
+             role="group"
+             aria-label="Filtrar produtos por disponibilidade">
+
+            <button type="button"
+                    class="tab-button active"
+                    data-filter="todos"
+                    aria-pressed="true">
+
+                Todos os produtos
+
+            </button>
+
+            <button type="button"
+                    class="tab-button"
+                    data-filter="disponiveis"
+                    aria-pressed="false">
+
+                Disponíveis
+
+            </button>
+
+            <button type="button"
+                    class="tab-button"
+                    data-filter="indisponiveis"
+                    aria-pressed="false">
+
+                Indisponíveis
+
+            </button>
+
+        </div>
+
+        <div class="product-list">
+
+            {% for item in produtos %}
+
+                <article class="product"
+                         data-status="{% if item.estoque > 0 %}disponiveis{% else %}indisponiveis{% endif %}">
+
+                    <div>
+
+                        <div class="product-top">
+
+                            <span class="product-icon"
+                                  aria-hidden="true">
+                                ✦
+                            </span>
+
+                            {% if item.estoque > 0 %}
+
+                                <span class="status">
+                                    Disponível
+                                </span>
+
+                            {% else %}
+
+                                <span class="status out">
+                                    Indisponível
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                        <h3>{{ item.nome }}</h3>
+
+                        {% if item.categoria__nome %}
+
+                            <span class="product-label">
+                                {{ item.categoria__nome }}
+                            </span>
+
+                        {% else %}
+
+                            <span class="product-label">
+                                Produto Canes
+                            </span>
+
+                        {% endif %}
+
+                        {% if item.descricao %}
+
+                            <p class="product-description">
+                                {{ item.descricao }}
+                            </p>
+
+                        {% endif %}
+
+                        {% if item.codigo %}
+
+                            <span class="product-code">
+                                Código: {{ item.codigo }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                    <div class="product-bottom">
+
+                        <div>
+
+                            <span class="price-label">
+                                Preço unitário
+                            </span>
+
+                            <span class="price">
+                                R$ {{ item.preco|floatformat:"2g" }}
+                            </span>
+
+                        </div>
+
+                        <span class="stock">
+
+                            {{ item.estoque }}
+                            unidade{{ item.estoque|pluralize }}
+
+                            <br>
+
+                            em estoque
+
+                        </span>
+
+                    </div>
+
+                    {% if item.id %}
+
+                        <div class="acoes-produto">
+
+                            <a href="{% url 'editar_produto' item.id %}"
+                               aria-label="Editar {{ item.nome }}">
+
+                                Editar
+
+                            </a>
+
+                            <a href="{% url 'excluir_produto' item.id %}"
+                               class="acao-excluir"
+                               aria-label="Excluir {{ item.nome }}">
+
+                                Excluir
+
+                            </a>
+
+                        </div>
+
+                    {% endif %}
+
+                </article>
+
+            {% empty %}
+
+                <div class="empty">
+
+                    <h3>Nenhum produto encontrado</h3>
+
+                    {% if categoria_selecionada is not None %}
+
+                        <p>
+                            Experimente selecionar outra categoria.
+                        </p>
+
+                    {% else %}
+
+                        <p>
+                            Quando houver produtos cadastrados, eles aparecerão aqui.
+                        </p>
+
+                    {% endif %}
+
                 </div>
 
-                {% if produtos %}
-                    <p class="empty" id="filtro-vazio" hidden>
-                        Nenhum produto encontrado nesta categoria.
-                    </p>
-                {% endif %}
+            {% endfor %}
 
-            </section>
+            {% if produtos %}
+
+                <div class="empty"
+                     id="filtro-vazio"
+                     role="status"
+                     hidden>
+
+                    Nenhum produto encontrado com esta disponibilidade.
+
+                </div>
+
+            {% endif %}
+
         </div>
-    </main>
 
-    <footer>© Canes | Catálogo de produtos</footer>
+    </section>
 
-    <script>
-        const botoes = document.querySelectorAll(".tab-button");
-        const produtos = document.querySelectorAll(".product");
-        const mensagemVazia = document.getElementById("filtro-vazio");
+</div>
 
-        botoes.forEach(function(botao) {
-            botao.addEventListener("click", function() {
-                const filtro = botao.dataset.filter;
-                let quantidadeVisivel = 0;
+<script>
+    const botoes = document.querySelectorAll(".pagina-catalogo .tab-button");
+    const produtos = document.querySelectorAll(".pagina-catalogo .product");
+    const mensagemVazia = document.getElementById("filtro-vazio");
 
-                botoes.forEach(function(item) {
-                    const ativo = item === botao;
+    botoes.forEach(function(botao) {
+        botao.addEventListener("click", function() {
+            const filtro = botao.dataset.filter;
+            let quantidadeVisivel = 0;
 
-                    item.classList.toggle("active", ativo);
-                    item.setAttribute("aria-pressed", ativo);
-                });
+            botoes.forEach(function(item) {
+                const ativo = item === botao;
 
-                produtos.forEach(function(produto) {
-                    const mostrar = filtro === "todos" || produto.dataset.status === filtro;
+                item.classList.toggle("active", ativo);
+                item.setAttribute("aria-pressed", ativo);
+            });
 
-                    produto.hidden = !mostrar;
+            produtos.forEach(function(produto) {
+                const mostrar =
+                    filtro === "todos" ||
+                    produto.dataset.status === filtro;
 
-                    if (mostrar) {
-                        quantidadeVisivel += 1;
-                    }
-                });
+                produto.hidden = !mostrar;
 
-                if (mensagemVazia) {
-                    mensagemVazia.hidden = quantidadeVisivel > 0;
+                if (mostrar) {
+                    quantidadeVisivel += 1;
                 }
             });
-        });
-    </script>
 
-</body>
-</html>
+            if (mensagemVazia) {
+                mensagemVazia.hidden = quantidadeVisivel === 0 ? false : true;
+            }
+        });
+    });
+</script>
+
+{% endblock %}
