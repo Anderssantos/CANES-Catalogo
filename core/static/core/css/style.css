@@ -140,4 +140,109 @@ button:hover {
     }
 }
 
+body > header {
+    background-color: #202020;
+    border-bottom: 3px solid #ff850f;
+}
 
+body > header > nav {
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 24px;
+    max-width: 1180px;
+    min-height: 72px;
+    margin-inline: auto;
+    padding: 12px 24px;
+}
+
+body > header > nav > a,
+body > header > nav :is(.nav-acesso, .nav-conta) > a {
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    transition: color 180ms ease, background-color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+body > header > nav > a:first-of-type {
+    padding-block: 6px;
+    font-size: 1.6rem;
+    font-weight: 800;
+}
+
+body > header > nav > a:not(:first-of-type) {
+    padding-block: 10px;
+}
+
+body > header > nav > a:hover,
+body > header > nav > a:focus-visible {
+    color: #ffb05e;
+}
+
+body > header > nav > a:not(:first-of-type):is(
+    :hover,
+    :focus-visible,
+    [aria-current="page"]
+) {
+    box-shadow: inset 0 -2px #ff850f;
+}
+
+body > header > nav :is(.nav-acesso, .nav-conta) {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-inline-start: auto;
+    padding-inline-start: 20px;
+    border-inline-start: 1px solid #555;
+    color: #fff;
+}
+
+body > header > nav .nav-acesso > a:not(.nav-cadastro):is(
+    :hover,
+    :focus-visible
+) {
+    color: #ffb05e;
+}
+
+body > header > nav .nav-acesso > a.nav-cadastro {
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    padding-inline: 16px;
+    border-radius: 8px;
+    background-color: #b34700;
+    color: #fff;
+}
+
+body > header > nav .nav-acesso > a.nav-cadastro:is(
+    :hover,
+    :focus-visible
+) {
+    background-color: #963b00;
+    color: #fff;
+}
+
+body > header > nav a:focus-visible {
+    outline: 2px solid #ffb05e;
+    outline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+    body > header > nav {
+        gap: 8px 16px;
+        padding-inline: 16px;
+    }
+
+    body > header > nav :is(.nav-acesso, .nav-conta) {
+        flex-basis: 100%;
+        justify-content: flex-end;
+        margin-inline-start: 0;
+        padding-block-start: 10px;
+        padding-inline-start: 0;
+        border-block-start: 1px solid #555;
+        border-inline-start: 0;
+    }
+}
