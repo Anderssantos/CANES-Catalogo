@@ -19,54 +19,23 @@
 
         {% if user.is_authenticated %}
 
-            <a href="{% url 'catalogo' %}"
-               {% if pagina == 'catalogo' %}aria-current="page"{% endif %}>
-                Catálogo
-            </a>
-
-            <details class="menu-dropdown{% if pagina == 'pedidos' or pagina == 'cadastrar_pedido' or pagina == 'editar_pedido' or pagina == 'excluir_pedido' %} ativo{% endif %}">
-
-                <summary aria-controls="submenu-pedidos">
-                    Pedidos
-                </summary>
-
-                <div class="submenu-dropdown" id="submenu-pedidos">
-
-                    <a href="{% url 'cadastrar_pedido' %}"
-                       {% if pagina == 'cadastrar_pedido' %}aria-current="page"{% endif %}>
-                        Cadastrar pedido
-                    </a>
-
-                    <a href="{% url 'pedidos' %}#lista-titulo"
-                       {% if pagina == 'pedidos' %}aria-current="page"{% endif %}>
-                        Editar pedido
-                    </a>
-
+            <details class="menu-dropdown menu-catalogo">
+                <summary aria-controls="submenu-catalogo">Catálogo</summary>
+                <div class="submenu-dropdown" id="submenu-catalogo">
+                    <a href="{% url 'catalogo' %}"
+                       {% if pagina == 'catalogo' %}aria-current="page"{% endif %}>Ver catálogo</a>
+                    <div class="submenu-grupo" role="group" aria-label="Pedidos">
+                        <span>Pedidos</span>
+                        <a href="{% url 'cadastrar_pedido' %}">Cadastrar pedido</a>
+                        <a href="{% url 'pedidos' %}#lista-titulo">Editar pedido</a>
+                    </div>
+                    <div class="submenu-grupo" role="group" aria-label="Gerenciar produtos">
+                        <span>Gerenciar produtos</span>
+                        <a href="{% url 'cadastrar_produto' %}">Cadastrar produto</a>
+                        <a href="{% url 'catalogo' %}#lista-titulo">Editar produto</a>
+                    </div>
                 </div>
-
             </details>
-
-            <details class="menu-dropdown{% if pagina == 'cadastrar_produto' or pagina == 'editar_produto' or pagina == 'excluir_produto' %} ativo{% endif %}">
-
-                <summary aria-controls="submenu-produtos">
-                    Gerenciar produtos
-                </summary>
-
-                <div class="submenu-dropdown" id="submenu-produtos">
-
-                    <a href="{% url 'cadastrar_produto' %}"
-                       {% if pagina == 'cadastrar_produto' %}aria-current="page"{% endif %}>
-                        Cadastrar produto
-                    </a>
-
-                    <a href="{% url 'catalogo' %}#lista-titulo">
-                        Editar produto
-                    </a>
-
-                </div>
-
-            </details>
-
             <div class="nav-conta">
 
                 <span class="nav-usuario">

@@ -246,3 +246,134 @@ body > header > nav a:focus-visible {
         border-inline-start: 0;
     }
 }
+
+body > header a:hover {
+    text-decoration: none;
+}
+
+body > header > nav > a:hover {
+    color: #fff;
+}
+
+body > header .menu-catalogo {
+    position: relative;
+    color: #fff;
+}
+
+body > header .menu-catalogo > summary {
+    padding-block: 10px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+body > header .menu-catalogo > summary:hover {
+    box-shadow: inset 0 -2px #ff850f;
+}
+
+@media (hover: hover) {
+    body > header > nav:has(> a:not(:first-of-type):hover, > .menu-catalogo > summary:hover)
+        > a[aria-current="page"]:not(:hover) {
+        box-shadow: none;
+    }
+}
+
+body > header .menu-catalogo .submenu-dropdown {
+    position: absolute;
+    z-index: 10;
+    inset-block-start: calc(100% + 8px);
+    inset-inline-start: 0;
+    min-width: 224px;
+    padding: 8px;
+    border: 1px solid #484848;
+    border-radius: 10px;
+    background-color: #252525;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+}
+
+body > header .submenu-grupo {
+    margin-top: 6px;
+    padding-top: 6px;
+    border-top: 1px solid #484848;
+}
+
+body > header .submenu-grupo > span,
+body > header .menu-catalogo a {
+    display: block;
+    padding: 8px 10px;
+    color: #fff;
+}
+
+body > header .submenu-grupo > span {
+    font-size: 0.8rem;
+    font-weight: 700;
+}
+
+body > header .menu-catalogo a:is(:hover, :focus-visible) {
+    border-radius: 6px;
+    background-color: #414141;
+}
+
+body > header .nav-logout {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+.formulario-autenticacao .opcao-sessao {
+    padding: 12px 14px;
+    border: 1px solid #d9dee5;
+    border-radius: 10px;
+    background-color: #f8fafc;
+}
+
+.formulario-autenticacao .permanecer-logado {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 32px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.formulario-autenticacao .permanecer-logado input[type="checkbox"] {
+    appearance: none;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 24px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: radial-gradient(circle at 12px center, #fff 7px, transparent 7.5px) #687585;
+    cursor: pointer;
+}
+
+.formulario-autenticacao .permanecer-logado input[type="checkbox"]:checked {
+    background: radial-gradient(circle at 28px center, #fff 7px, transparent 7.5px) #b34700;
+}
+
+.formulario-autenticacao .permanecer-logado input[type="checkbox"]:focus-visible {
+    outline: 2px solid #b34700;
+    outline-offset: 3px;
+}
+
+.formulario-autenticacao .opcao-sessao small {
+    display: block;
+    margin: 4px 0 0 52px;
+    color: #475569;
+}
+
+@media (max-width: 640px) {
+    body > header .menu-catalogo {
+        flex-basis: 100%;
+    }
+
+    body > header .menu-catalogo .submenu-dropdown {
+        position: static;
+        min-width: 0;
+        margin-top: 6px;
+        box-shadow: none;
+    }
+}
